@@ -1,0 +1,15 @@
+{
+  "sessions": [
+    {
+      "id": "81ebea95-d8ec-42af-ac4f-25c2d988bff7",
+      "user_id": null,
+      "museum_id": null,
+      "device_id": null,
+      "started_at": "2026-03-08T17:28:52.422Z"
+    }
+  ],
+  "photos": [],
+  "vision_results": [],
+  "visit_records": [],
+  "audio_outputs": []
+}

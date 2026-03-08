@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniMuseum Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>UniMuseum Assistant</h1>
+        <p>Photo-to-guide museum assistant with selectable narration depth and voice playback.</p>
+      </header>
+
+      <section class="card">
+        <h2>Connection</h2>
+        <div class="grid two">
+          <label>
+            API Base URL
+            <input id="apiBaseUrl" type="url" value="http://localhost:3000" />
+          </label>
+          <label>
+            Museum Code (optional)
+            <input id="museumCode" type="text" placeholder="global / met / louvre..." />
+          </label>
+        </div>
+        <button id="btnCreateSession">Create Session</button>
+        <p class="small">Session ID: <span id="sessionId">not created</span></p>
+      </section>
+
+      <section class="card">
+        <h2>1) Capture or Upload</h2>
+        <div class="grid two">
+          <label>
+            Photo Input
+            <input id="photoInput" type="file" accept="image/*" capture="environment" />
+          </label>
+          <label>
+            Language
+            <input id="language" type="text" value="en" />
+          </label>
+        </div>
+        <button id="btnAnalyze">Analyze Photo</button>
+        <div class="preview-wrap">
+          <img id="photoPreview" alt="Selected photo preview" hidden />
+        </div>
+        <pre id="analysisOutput" class="output"></pre>
+      </section>
+
+      <section class="card">
+        <h2>2) Choose Output Mode</h2>
+        <div class="grid three">
+          <label class="radio">
+            <input type="radio" name="mode" value="summary" checked />
+            <span>Summary</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="details" />
+            <span>Details</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="intensive" />
+            <span>Intensive</span>
+          </label>
+        </div>
+        <button id="btnGenerate">Generate Narration</button>
+        <article class="narration">
+          <h3 id="narrationTitle">No narration yet</h3>
+          <p id="narrationText">Analyze a photo and generate a narration.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>3) Voice Playback</h2>
+        <div class="grid two">
+          <label>
+            Voice ID
+            <input id="voiceId" type="text" value="alloy" />
+          </label>
+          <label>
+            Audio Format
+            <select id="audioFormat">
+              <option value="mp3">mp3</option>
+              <option value="wav">wav</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnSynthesize">Synthesize Audio</button>
+        <audio id="audioPlayer" controls></audio>
+      </section>
+
+      <section class="card">
+        <h2>Saved Records</h2>
+        <button id="btnLoadHistory">Load Session History</button>
+        <ul id="historyList" class="history"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Status</h2>
+        <p id="statusText">Ready.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+  </html>

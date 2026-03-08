@@ -1,0 +1,17 @@
+{
+  "name": "UniMuseum Assistant",
+  "short_name": "UniMuseum",
+  "description": "Interactive museum assistant with photo, narration modes, and voice playback.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b5fff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
